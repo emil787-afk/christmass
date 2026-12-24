@@ -51,7 +51,8 @@ function buildDeck(difficulty: Difficulty): CardItem[] {
 export function useMemoryGame() {
   const [difficulty, setDifficulty] = useState<Difficulty>("medium");
   const [status, setStatus] = useState<GameStatus>("intro");
-  const [cards, setCards] = useState<CardItem[]>(() => buildDeck("medium"));
+  // Starts empty because shuffling during render breaks prerendering; startGame deals the deck.
+  const [cards, setCards] = useState<CardItem[]>([]);
   const [flippedIds, setFlippedIds] = useState<string[]>([]);
   const [mismatchedIds, setMismatchedIds] = useState<string[]>([]);
   const [lastMatchTheme, setLastMatchTheme] =
