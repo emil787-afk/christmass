@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  --midnight-blue: #071526;
+  --christmas-red: #b42332;
+  --forest-green: #124b36;
+  --warm-gold: #e7c778;
+  --snow-white: #ffffff;
+  --soft-cream: #fff4de;
+}
+
+@theme inline {
+  --font-display: var(--font-poppins), system-ui, sans-serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-script: var(--font-dancing-script), cursive;
+}
+
+html,
+body {
+  background-color: #071526;
+  color: #fff4de;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071526;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(231, 199, 120, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(231, 199, 120, 0.55);
+}
+
+/* Glassmorphism surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 33, 58, 0.72),
+    rgba(7, 21, 38, 0.84)
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(231, 199, 120, 0.22);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.gold-glow-text {
+  text-shadow: 0 0 28px rgba(231, 199, 120, 0.45),
+    0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes twinkle-star {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes chimney-smoke {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  25% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(22px, -58px) scale(1.9);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle-star var(--twinkle-duration, 3.6s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+.animate-smoke {
+  animation: chimney-smoke 5s ease-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-twinkle,
+  .animate-smoke,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
